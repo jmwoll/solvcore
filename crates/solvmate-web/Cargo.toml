@@ -1,0 +1,18 @@
+[package]
+name = "solvmate-web"
+description = "Zero-dependency WebAssembly bridge for the browser 2D molecule editor"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+authors.workspace = true
+repository.workspace = true
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+solvmate-chem.workspace = true
+solvmate-sketcher.workspace = true
+
+[lints]
+workspace = true

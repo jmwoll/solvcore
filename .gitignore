@@ -1,0 +1,9 @@
+# Local reference clone of the parent solvmate repository
+.upstream/
+
+# Build artifacts
+/target
+web/solvmate_web.wasm
+
+# OS files
+.DS_Store
