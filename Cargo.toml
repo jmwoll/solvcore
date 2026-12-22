@@ -2,6 +2,7 @@
 resolver = "2"
 members = [
     "crates/solvmate-chem",
+    "crates/solvmate-nn",
     "crates/solvmate-sketcher",
     "crates/solvmate-web",
 ]
@@ -11,16 +12,17 @@ version = "3.0.0-alpha.0"
 edition = "2024"
 license = "GPL-2.0-or-later"
 authors = ["Solvmate Contributors"]
-repository = "https://github.com/jmwoll/solvchem"
+repository = "https://github.com/jmwoll/solvcore"
 
 # Internal workspace crates only — ZERO external third-party dependencies.
+# Add sibling crates here as other crates begin importing them.
 [workspace.dependencies]
 solvmate-chem = { path = "crates/solvmate-chem" }
 solvmate-sketcher = { path = "crates/solvmate-sketcher" }
 
 [workspace.lints.rust]
 # Deny unsafe globally; individual pure-safe crates tighten this to `forbid`,
-# while FFI boundary functions (WASM ABI) must explicitly opt in.
+# while FFI boundary functions (Accelerate / WASM ABI) must explicitly opt in.
 unsafe_code = "deny"
 missing_debug_implementations = "warn"
 unreachable_pub = "warn"
